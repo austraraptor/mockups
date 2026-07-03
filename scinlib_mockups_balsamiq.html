@@ -1,0 +1,801 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Balsamiq Sans',cursive}
+:root{--ink:#1a1a1a;--ink2:#555;--ink3:#999;--box:#fff;--canvas:#e8e8e8;--line:#4d4d4d;--fill:#f5f5f5;--sel:#d4d4d4}
+.wrap{background:var(--canvas);padding:10px;min-height:100px}
+.page-nav{display:flex;gap:0;flex-wrap:wrap;margin-bottom:10px;border:1.5px solid var(--line);border-radius:3px;overflow:hidden;background:var(--box)}
+.pn{padding:5px 9px;font-size:11px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--line);background:var(--box);border:none;font-family:'Balsamiq Sans',cursive;white-space:nowrap}
+.pn:last-child{border-right:none}
+.pn.active{background:var(--ink);color:#fff}
+.pn:hover:not(.active){background:var(--fill)}
+.page{display:none}.page.active{display:block}
+.browser{background:var(--box);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.bchrome{background:var(--canvas);border-bottom:1.5px solid var(--line);padding:7px 10px;display:flex;align-items:center;gap:8px}
+.bnav{display:flex;gap:4px;align-items:center}
+.bnav span{font-size:13px;color:var(--ink2);cursor:pointer}
+.burl{flex:1;border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:3px 8px;font-size:11px;color:var(--ink2)}
+.bsearch{width:30px;height:24px;border:1.5px solid var(--line);border-radius:3px;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:12px}
+.blayout{display:flex}
+.bside{width:145px;border-right:1.5px solid var(--line);padding:0;flex-shrink:0}
+.bside-head{padding:8px 10px;border-bottom:1.5px solid var(--line);background:var(--fill)}
+.bside-brand{font-size:13px;font-weight:700;color:var(--ink)}
+.bside-sub{font-size:9px;color:var(--ink3)}
+.bside-sec{font-size:9px;color:var(--ink3);padding:6px 10px 2px;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.bside-item{display:flex;align-items:center;gap:5px;padding:4px 10px;font-size:11px;color:var(--ink2);border-left:3px solid transparent}
+.bside-item.active{background:var(--sel);color:var(--ink);border-left-color:var(--ink);font-weight:700}
+.bside-item.lock{color:var(--ink3)}
+.badge-s{margin-left:auto;background:var(--ink);color:#fff;font-size:8px;padding:1px 4px;border-radius:10px}
+.bcontent{flex:1;padding:12px;overflow:hidden;min-width:0;background:var(--box)}
+.topb{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.topb-t{font-size:13px;font-weight:700;color:var(--ink)}
+.topb-r{display:flex;gap:5px;align-items:center}
+.page-title-big{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.wbox{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:8px}
+.wbox-t{font-size:11px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--line);padding-bottom:5px;margin-bottom:6px}
+.btn-w{display:inline-block;border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:3px 10px;font-size:10px;color:var(--ink);cursor:pointer}
+.btn-wf{display:inline-block;border:1.5px solid var(--line);border-radius:3px;background:var(--ink);padding:3px 10px;font-size:10px;color:#fff;cursor:pointer}
+.sg{display:grid;gap:6px;margin-bottom:8px}
+.sg4{grid-template-columns:repeat(4,1fr)}
+.sg3{grid-template-columns:repeat(3,1fr)}
+.sg2{grid-template-columns:1fr 1fr}
+.scard{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:7px 8px}
+.scard-l{font-size:9px;color:var(--ink3);margin-bottom:3px}
+.scard-n{font-size:18px;font-weight:700;color:var(--ink)}
+.scard-s{font-size:9px;color:var(--ink2)}
+.wrow{display:flex;gap:6px;padding:4px 0;font-size:10px;color:var(--ink2);border-bottom:1px dashed var(--sel);align-items:center}
+.wrow:last-child{border:none}
+.wth{font-size:9px;color:var(--ink3);font-weight:700;padding:3px 0;border-bottom:1.5px solid var(--line);display:flex;gap:6px}
+.wth span,.wrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c1{width:48px;flex-shrink:0}.c2{width:75px;flex-shrink:0}.c3{flex:1;min-width:0}
+.wcell-dark{background:var(--sel);color:var(--ink);font-weight:700}
+.wchk{width:11px;height:11px;border:1.5px solid var(--line);border-radius:2px;display:inline-block;flex-shrink:0}
+.wchk.on{background:var(--ink)}
+.wradio{width:11px;height:11px;border:1.5px solid var(--line);border-radius:50%;display:inline-block;flex-shrink:0}
+.wradio.on{background:var(--ink)}
+.wfield{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:3px 7px;font-size:10px;color:var(--ink2);width:100%;height:22px;display:flex;align-items:center}
+.wfield.ph{color:var(--ink3)}
+.wselect{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:3px 7px;font-size:10px;color:var(--ink2);width:100%;height:22px;display:flex;align-items:center;justify-content:space-between}
+.wselect::after{content:'▾';font-size:9px;color:var(--ink3)}
+.flabel{font-size:9px;color:var(--ink2);margin-bottom:2px;font-weight:700}
+.fgroup{margin-bottom:6px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.imgph{border:1.5px solid var(--line);border-radius:3px;background:var(--fill);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.imgph::before,.imgph::after{content:'';position:absolute;background:var(--line);height:1px;width:140%}
+.imgph::before{transform:rotate(calc(atan2(var(--h,60),var(--w,80)) * 1rad));top:50%}
+.imgph::after{transform:rotate(calc(-1 * atan2(var(--h,60),var(--w,80)) * 1rad));top:50%}
+.imgph-x{position:relative;width:100%;height:100%}
+.imgph-x::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom right,transparent calc(50% - 0.5px),var(--line) calc(50% - 0.5px),var(--line) calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(to top right,transparent calc(50% - 0.5px),var(--line) calc(50% - 0.5px),var(--line) calc(50% + 0.5px),transparent calc(50% + 0.5px))}
+.barph{display:flex;align-items:flex-end;gap:4px;height:55px;padding:4px 0}
+.barph div{flex:1;background:var(--sel);border:1px solid var(--line);border-radius:1px 1px 0 0}
+.abar-w{border:1.5px solid var(--line);border-left:4px solid var(--ink);background:var(--fill);padding:6px 8px;font-size:10px;color:var(--ink);margin-bottom:8px;border-radius:0 3px 3px 0;display:flex;align-items:center;gap:6px}
+.tab-bar{display:flex;border:1.5px solid var(--line);border-radius:3px 3px 0 0;overflow:hidden;margin-bottom:0}
+.wtab{padding:4px 10px;font-size:10px;cursor:pointer;color:var(--ink2);border-right:1px solid var(--line);background:var(--fill)}
+.wtab.active{background:var(--box);color:var(--ink);font-weight:700;border-bottom:1.5px solid var(--box);position:relative;top:1px}
+.tab-content{border:1.5px solid var(--line);border-top:none;border-radius:0 0 3px 3px;padding:8px;background:var(--box);margin-bottom:8px}
+.note-box{border:1.5px dashed var(--line);border-radius:3px;background:var(--fill);padding:6px 8px;font-size:9px;color:var(--ink2);margin-bottom:7px;line-height:1.5}
+.cat-card-w{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:7px;display:flex;align-items:center;gap:7px}
+.cat-ico-w{width:28px;height:28px;border:1.5px solid var(--line);border-radius:3px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cli-av-w{width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.pill-w{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:1px 7px;font-size:9px;background:var(--box)}
+.pill-wf{display:inline-block;border:1.5px solid var(--ink);border-radius:10px;padding:1px 7px;font-size:9px;background:var(--ink);color:#fff}
+.separator{border:none;border-top:1.5px solid var(--line);margin:8px 0}
+.pos-grid-w{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pos-book-w{border:1.5px solid var(--line);border-radius:3px;background:var(--box);padding:7px;text-align:center}
+.cart-item-w{display:flex;align-items:center;gap:5px;padding:4px 0;font-size:10px;border-bottom:1px dashed var(--sel)}
+.ci-qty-w{display:flex;align-items:center;gap:3px}
+.qty-btn-w{width:16px;height:16px;border:1.5px solid var(--line);border-radius:2px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.footer-w{border-top:1.5px solid var(--line);padding:8px 12px;background:var(--fill);font-size:10px;color:var(--ink2);display:flex;gap:20px;justify-content:center}
+</style>
+
+<div class="wrap">
+<div class="page-nav" id="pnav">
+  <button class="pn active" onclick="pg(0,this)">1 Login</button>
+  <button class="pn" onclick="pg(1,this)">2 Dashboard</button>
+  <button class="pn" onclick="pg(2,this)">3 POS</button>
+  <button class="pn" onclick="pg(3,this)">4 Productos</button>
+  <button class="pn" onclick="pg(4,this)">5 Categorías</button>
+  <button class="pn" onclick="pg(5,this)">6 Stock</button>
+  <button class="pn" onclick="pg(6,this)">7 Consulta</button>
+  <button class="pn" onclick="pg(7,this)">8 Ventas</button>
+  <button class="pn" onclick="pg(8,this)">9 Clientes</button>
+  <button class="pn" onclick="pg(9,this)">10 Proveedores</button>
+  <button class="pn" onclick="pg(10,this)">11 Editoriales</button>
+  <button class="pn" onclick="pg(11,this)">12 Reportes</button>
+  <button class="pn" onclick="pg(12,this)">13 Usuarios</button>
+  <button class="pn" onclick="pg(13,this)">14 Mi Perfil</button>
+  <button class="pn" onclick="pg(14,this)">15 Alertas</button>
+  <button class="pn" onclick="pg(15,this)">16 Config.</button>
+</div>
+
+<!-- PAGE 1: LOGIN -->
+<div class="page active" id="p0">
+<div class="browser">
+  <div class="bchrome">
+    <div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div>
+    <div class="burl">http://scinlib.libreria.pe/login</div>
+    <div class="bsearch">Q</div>
+  </div>
+  <div style="background:var(--fill);padding:30px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:480px">
+    <div style="width:260px">
+      <div style="text-align:center;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px">📚 SCINLIB</div>
+      <div style="text-align:center;font-size:10px;color:var(--ink3);margin-bottom:16px">Sistema de Control de Inventario para Librería v2.0<br>IEEE Std 830-1998 — UNA Puno · FINESI</div>
+      <div class="wbox" style="margin-bottom:0">
+        <div class="flabel">Selecciona tu rol</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px">
+          <div style="border:1.5px solid var(--ink);border-radius:3px;padding:8px 4px;text-align:center;background:var(--sel)"><div style="font-size:16px">🛡️</div><div style="font-size:10px;font-weight:700">Admin</div></div>
+          <div style="border:1.5px solid var(--line);border-radius:3px;padding:8px 4px;text-align:center"><div style="font-size:16px">🛒</div><div style="font-size:10px">Cajero</div></div>
+          <div style="border:1.5px solid var(--line);border-radius:3px;padding:8px 4px;text-align:center"><div style="font-size:16px">📦</div><div style="font-size:10px">Almacenero</div></div>
+        </div>
+        <div class="fgroup"><div class="flabel">Usuario</div><div class="wfield">admin</div></div>
+        <div class="fgroup"><div class="flabel">Contraseña</div><div class="wfield ph">••••••••</div></div>
+        <div class="btn-wf" style="width:100%;text-align:center;padding:6px;font-size:11px">⇒ Ingresar al sistema</div>
+        <div style="text-align:center;font-size:9px;color:var(--ink3);margin-top:8px">Demo: admin / cajero / almacenero · contraseña: 1234</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 2: DASHBOARD -->
+<div class="page" id="p1">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/dashboard</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div><div class="bside-sub">Inventario de Librería v2.0</div></div>
+      <div class="bside-sec">Principal</div>
+      <div class="bside-item active">⬛ Dashboard</div>
+      <div class="bside-item">🛒 Punto de Venta</div>
+      <div class="bside-sec">Inventario</div>
+      <div class="bside-item">📚 Productos</div>
+      <div class="bside-item">🏷️ Categorías</div>
+      <div class="bside-item">📊 Stock</div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+      <div class="bside-item">🚚 Proveedores</div>
+      <div class="bside-item">🔔 Alertas <span class="badge-s">5</span></div>
+      <div style="padding:8px 10px;border-top:1.5px solid var(--line);margin-top:auto;font-size:9px;color:var(--ink3);position:absolute;bottom:0;left:0;width:145px;background:var(--fill)">👤 Administrador<br><span style="color:var(--ink3)">Admin</span></div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Dashboard</div><div class="topb-r"><span class="pill-wf">Administrador</span><span class="pill-w">● En línea</span><span style="font-size:10px;color:var(--ink3)">jue 02 jul 2026</span></div></div>
+      <div class="abar-w">⚠ 5 libros con stock bajo o crítico. Ver Stock →</div>
+      <div class="sg sg4" style="margin-bottom:7px">
+        <div class="scard"><div class="scard-l">Ventas hoy</div><div class="scard-n">S/392</div><div class="scard-s">Registradas</div></div>
+        <div class="scard"><div class="scard-l">Transacciones</div><div class="scard-n">5</div><div class="scard-s">Emitidas</div></div>
+        <div class="scard"><div class="scard-l">Libros activos</div><div class="scard-n">9</div><div class="scard-s">en inventario</div></div>
+        <div class="scard"><div class="scard-l">Stock bajo</div><div class="scard-n">5</div><div class="scard-s">reposición</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Valor inventario</div><div style="font-size:13px;font-weight:700">S/1,480</div></div>
+        <div class="scard"><div class="scard-l">Clientes</div><div style="font-size:13px;font-weight:700">4</div></div>
+        <div class="scard"><div class="scard-l">Categorías</div><div style="font-size:13px;font-weight:700">8</div></div>
+        <div class="scard"><div class="scard-l">Órd. pendientes</div><div style="font-size:13px;font-weight:700">2</div></div>
+      </div>
+      <div style="font-size:9px;color:var(--ink3);margin-bottom:5px">Módulos del sistema</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px">
+        <div class="btn-w" style="text-align:center;padding:6px 4px;font-size:10px">🛒 POS</div>
+        <div class="btn-w" style="text-align:center;padding:6px 4px;font-size:10px">📚 Libros</div>
+        <div class="btn-w" style="text-align:center;padding:6px 4px;font-size:10px">📊 Stock</div>
+        <div class="btn-w" style="text-align:center;padding:6px 4px;font-size:10px">👥 Clientes</div>
+      </div>
+      <div class="sg sg2">
+        <div class="wbox"><div class="wbox-t">Ventas — últimos 7 días</div>
+          <div class="barph"><div style="height:38%"></div><div style="height:56%"></div><div style="height:42%"></div><div style="height:66%"></div><div style="height:82%"></div><div style="height:91%"></div><div style="height:77%;background:var(--ink)"></div></div>
+          <div style="font-size:9px;color:var(--ink3);margin-top:3px">Lun — Mar — Mié — Jue — Vie — Sáb — Hoy</div>
+        </div>
+        <div class="wbox"><div class="wbox-t">Ventas por categoría</div>
+          <div style="width:70px;height:70px;border:14px solid var(--ink);border-right-color:var(--sel);border-top-color:var(--line);border-radius:50%;margin:4px auto"></div>
+          <div style="font-size:9px;color:var(--ink3);margin-top:6px;line-height:1.6">■ Literatura (38%)<br>■ Ciencia (22%)<br>□ Arte (15%) □ Otros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 3: POS -->
+<div class="page" id="p2">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/pos</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div><div class="bside-sub">Cajero: David León</div></div>
+      <div class="bside-sec">Principal</div>
+      <div class="bside-item">⬜ Dashboard</div>
+      <div class="bside-item active">🛒 Punto de Venta</div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+      <div class="bside-item">🔍 Consultar Libro</div>
+      <div class="bside-item">🔔 Alertas</div>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 165px;gap:0;background:var(--fill)">
+      <div style="padding:10px;border-right:1.5px solid var(--line)">
+        <div class="topb" style="margin-bottom:7px"><div class="topb-t">Punto de Venta — POS</div><div class="topb-r"><span class="pill-w">Cajero</span></div></div>
+        <div style="display:flex;gap:5px;margin-bottom:7px">
+          <div class="wfield ph" style="flex:1">🔍 Buscar libro, autor o ISBN...</div>
+          <div class="wselect" style="width:85px">💵 Efectivo</div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap">
+          <div class="btn-wf" style="font-size:9px;padding:2px 7px">📚 Todos</div>
+          <div class="btn-w" style="font-size:9px;padding:2px 7px">📖 Literatura</div>
+          <div class="btn-w" style="font-size:9px;padding:2px 7px">🔬 Ciencia</div>
+          <div class="btn-w" style="font-size:9px;padding:2px 7px">🎨 Arte</div>
+          <div class="btn-w" style="font-size:9px;padding:2px 7px">🏛️ Historia</div>
+        </div>
+        <div class="pos-grid-w">
+          <div class="pos-book-w"><div style="font-size:18px">📖</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">El Principito</div><div style="font-size:8px;color:var(--ink3)">Saint-Exupéry</div><div style="font-size:11px;font-weight:700;margin-top:4px">S/ 20.00</div><div style="font-size:8px;color:var(--ink2)">Stock: 2 ▼</div></div>
+          <div class="pos-book-w"><div style="font-size:18px">🔬</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">Sapiens</div><div style="font-size:8px;color:var(--ink3)">Y.N. Harari</div><div style="font-size:11px;font-weight:700;margin-top:4px">S/ 40.00</div><div style="font-size:8px;color:var(--ink2)">Stock: 3 ▼</div></div>
+          <div class="pos-book-w"><div style="font-size:18px">📖</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">Cien años...</div><div style="font-size:8px;color:var(--ink3)">G. García M.</div><div style="font-size:11px;font-weight:700;margin-top:4px">S/ 35.00</div><div style="font-size:8px;color:var(--ink2)">Stock: 1 ⚠</div></div>
+          <div class="pos-book-w"><div style="font-size:18px">🔬</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">Atlas del cuerpo</div><div style="font-size:8px;color:var(--ink3)">Varios Autores</div><div style="font-size:11px;font-weight:700;margin-top:4px">S/ 70.00</div><div style="font-size:8px;color:var(--ink2)">Stock: 4</div></div>
+          <div class="pos-book-w"><div style="font-size:18px">📖</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">Harry Potter T.1</div><div style="font-size:8px;color:var(--ink3)">J.K. Rowling</div><div style="font-size:11px;font-weight:700;margin-top:4px">S/ 30.00</div><div style="font-size:8px;color:var(--ink2)">Stock: 3</div></div>
+          <div class="pos-book-w" style="opacity:.5"><div style="font-size:18px">📖</div><div style="font-size:9px;font-weight:700;line-height:1.2;margin:3px 0">Pedagogía...</div><div style="font-size:8px;color:var(--ink3)">Paulo Freire</div><div style="font-size:11px;font-weight:700;margin-top:4px;color:var(--ink3)">AGOTADO</div></div>
+        </div>
+      </div>
+      <div style="padding:9px;display:flex;flex-direction:column;background:var(--box)">
+        <div style="font-size:12px;font-weight:700;margin-bottom:5px;padding-bottom:5px;border-bottom:1.5px solid var(--line)">🛒 Carrito</div>
+        <div class="wselect" style="margin-bottom:5px;font-size:9px">Boleta ▾</div>
+        <div class="wselect" style="margin-bottom:7px;font-size:9px">Sin cliente ▾</div>
+        <div class="cart-item-w"><div style="flex:1"><div style="font-size:9px;font-weight:700">El Principito</div><div style="font-size:8px;color:var(--ink3)">S/ 20 c/u</div></div><div class="ci-qty-w"><div class="qty-btn-w">−</div><span style="font-size:9px;font-weight:700;margin:0 3px">2</span><div class="qty-btn-w">+</div></div><div style="font-size:9px;font-weight:700;margin-left:3px">S/40</div></div>
+        <div class="cart-item-w"><div style="flex:1"><div style="font-size:9px;font-weight:700">Sapiens</div><div style="font-size:8px;color:var(--ink3)">S/ 40 c/u</div></div><div class="ci-qty-w"><div class="qty-btn-w">−</div><span style="font-size:9px;font-weight:700;margin:0 3px">1</span><div class="qty-btn-w">+</div></div><div style="font-size:9px;font-weight:700;margin-left:3px">S/40</div></div>
+        <div style="margin-top:8px;padding-top:6px;border-top:1.5px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink2);margin-bottom:2px"><span>Subtotal:</span><span>S/ 80.00</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink2);margin-bottom:2px"><span>IGV (18%):</span><span>S/ 14.40</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:4px"><span>TOTAL:</span><span>S/ 94.40</span></div>
+        </div>
+        <div class="wfield ph" style="margin-top:6px;font-size:9px">Descuento %</div>
+        <div class="btn-wf" style="text-align:center;margin-top:6px;padding:6px;font-size:10px">✓ Cobrar</div>
+        <div class="btn-w" style="text-align:center;margin-top:4px;padding:5px;font-size:9px">🖨️ Cobrar e imprimir</div>
+        <div class="btn-w" style="text-align:center;margin-top:4px;padding:5px;font-size:9px;color:var(--ink3)">🗑️ Limpiar carrito</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 4: PRODUCTOS -->
+<div class="page" id="p3">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/productos — RF1 · RF2 · RF4 · RF5</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Inventario</div>
+      <div class="bside-item active">📚 Productos</div>
+      <div class="bside-item">🏷️ Categorías</div>
+      <div class="bside-item">📊 Stock</div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Catálogo de libros</div><div class="topb-r"><div class="btn-wf">+ Nuevo libro</div></div></div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Total libros</div><div class="scard-n">10</div></div>
+        <div class="scard"><div class="scard-l">Activos</div><div class="scard-n">9</div></div>
+        <div class="scard"><div class="scard-l">Inactivos (baja)</div><div class="scard-n">1</div></div>
+        <div class="scard"><div class="scard-l">Categorías</div><div class="scard-n">8</div></div>
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:8px">
+        <div class="wfield ph" style="flex:1">🔍 Buscar por título, autor o ISBN...</div>
+        <div class="wselect" style="width:100px">Todas las cat. ▾</div>
+        <div class="wselect" style="width:70px">Todos ▾</div>
+      </div>
+      <div class="wbox" style="padding:0;overflow:hidden">
+        <div style="padding:6px 8px;background:var(--sel)"><div class="wth"><span class="c1">Código</span><span class="c3">Título</span><span class="c2">Autor</span><span class="c2">Categoría</span><span class="c1">P.Venta</span><span class="c1">Stock</span><span class="c2">Acciones</span></div></div>
+        <div style="padding:0 8px">
+          <div class="wrow"><span class="c1">[ P-001 ]</span><span class="c3">El Principito</span><span class="c2">Saint-Exupéry</span><span class="c2">[ 📖 Literatura ]</span><span class="c1">S/20</span><span class="c1" style="font-weight:700">2 ⚠</span><span class="c2">[ Editar ] [ Baja ]</span></div>
+          <div class="wrow"><span class="c1">[ P-002 ]</span><span class="c3">Sapiens</span><span class="c2">Y.N. Harari</span><span class="c2">[ 🔬 Ciencia ]</span><span class="c1">S/40</span><span class="c1">3</span><span class="c2">[ Editar ] [ Baja ]</span></div>
+          <div class="wrow"><span class="c1">[ P-003 ]</span><span class="c3">Cien años de soledad</span><span class="c2">G. García M.</span><span class="c2">[ 📖 Literatura ]</span><span class="c1">S/35</span><span class="c1" style="font-weight:700">1 ⚠</span><span class="c2">[ Editar ] [ Baja ]</span></div>
+          <div class="wrow"><span class="c1">[ P-004 ]</span><span class="c3">Atlas del cuerpo humano</span><span class="c2">Varios Autores</span><span class="c2">[ 🔬 Ciencia ]</span><span class="c1">S/70</span><span class="c1">4</span><span class="c2">[ Editar ] [ Baja ]</span></div>
+          <div class="wrow"><span class="c1">[ P-007 ]</span><span class="c3">Don Quijote de la Mancha</span><span class="c2">M. de Cervantes</span><span class="c2">[ 📖 Literatura ]</span><span class="c1">S/45</span><span class="c1">8 ✓</span><span class="c2">[ Editar ] [ Baja ]</span></div>
+        </div>
+      </div>
+      <div class="note-box">📝 RF4 — Edición con trazabilidad: al guardar registra qué campos cambiaron y el usuario responsable. RF5 — Baja lógica: el libro queda inactivo pero conserva todos los datos históricos.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 5: CATEGORÍAS -->
+<div class="page" id="p4">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/categorias — Gestión de Categorías (CRUD)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Inventario</div>
+      <div class="bside-item">📚 Productos</div>
+      <div class="bside-item active">🏷️ Categorías</div>
+      <div class="bside-item">📊 Stock</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Gestión de categorías</div><div class="topb-r"><div class="btn-wf">+ Nueva categoría</div></div></div>
+      <div class="note-box">🏷️ Las categorías son dinámicas — se pueden agregar, editar y eliminar. Las que tienen libros asignados no se pueden eliminar. Aparecen en todos los módulos del sistema.</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px">
+        <div class="cat-card-w"><div class="cat-ico-w">📖</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Literatura</div><div style="font-size:9px;color:var(--ink3)">3 libros activos · S/ 284</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px">Editar</div></div>
+        <div class="cat-card-w"><div class="cat-ico-w">🔬</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Ciencia</div><div style="font-size:9px;color:var(--ink3)">3 libros activos · S/ 948</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px">Editar</div></div>
+        <div class="cat-card-w"><div class="cat-ico-w">🎨</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Arte</div><div style="font-size:9px;color:var(--ink3)">1 libro activo · S/ 60</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px">Editar</div></div>
+        <div class="cat-card-w"><div class="cat-ico-w">🏛️</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Historia</div><div style="font-size:9px;color:var(--ink3)">1 libro activo · S/ 135</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px">Editar</div></div>
+        <div class="cat-card-w"><div class="cat-ico-w">💻</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Tecnología</div><div style="font-size:9px;color:var(--ink3)">0 libros — puede eliminarse</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px;color:var(--ink)">Eliminar</div></div>
+        <div class="cat-card-w"><div class="cat-ico-w">🤔</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Filosofía</div><div style="font-size:9px;color:var(--ink3)">1 libro activo · S/ 0</div></div><div class="btn-w" style="font-size:9px;padding:2px 7px">Editar</div></div>
+      </div>
+      <div class="wbox"><div class="wbox-t">Estadísticas por categoría</div>
+        <div class="wth"><span class="c2">Categoría</span><span class="c1">Libros</span><span class="c1">Stock</span><span class="c2">Valor inventario</span><span class="c2">Margen est.</span><span class="c1">Estado</span></div>
+        <div class="wrow"><span class="c2">📖 Literatura</span><span class="c1">3</span><span class="c1">14</span><span class="c2">S/ 284.00</span><span class="c2">S/ 151.00</span><span class="c1">[ Activo ]</span></div>
+        <div class="wrow"><span class="c2">🔬 Ciencia</span><span class="c1">3</span><span class="c1">13</span><span class="c2">S/ 948.00</span><span class="c2">S/ 438.00</span><span class="c1">[ Activo ]</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 6: STOCK -->
+<div class="page" id="p5">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/stock — RF4 · RF6 · RF7 · RF8 · RF9 · RF10</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Inventario</div>
+      <div class="bside-item">📚 Productos</div>
+      <div class="bside-item">🏷️ Categorías</div>
+      <div class="bside-item active">📊 Stock</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Control de stock en tiempo real</div><div class="btn-w">✏️ Ajuste manual</div></div>
+      <div class="abar-w">⚠ 5 libros están por debajo del stock mínimo configurado.</div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Total unidades</div><div class="scard-n">44</div></div>
+        <div class="scard"><div class="scard-l">Crítico (≤30%)</div><div class="scard-n">3</div></div>
+        <div class="scard"><div class="scard-l">Stock bajo</div><div class="scard-n">2</div></div>
+        <div class="scard"><div class="scard-l">Normal</div><div class="scard-n">4</div></div>
+      </div>
+      <div style="display:flex;gap:4px;margin-bottom:8px">
+        <div class="btn-wf" style="font-size:10px;padding:3px 10px">Todos</div>
+        <div class="btn-w" style="font-size:10px;padding:3px 10px">⛔ Crítico</div>
+        <div class="btn-w" style="font-size:10px;padding:3px 10px">⚠ Stock bajo</div>
+        <div class="btn-w" style="font-size:10px;padding:3px 10px">✓ Normal</div>
+      </div>
+      <div class="wfield ph" style="margin-bottom:8px">🔍 Buscar libro...</div>
+      <div class="wbox" style="padding:0;overflow:hidden">
+        <div style="padding:6px 8px;background:var(--sel)"><div class="wth"><span class="c3">Libro</span><span class="c2">Categoría</span><span class="c1">Stock</span><span class="c1">Mínimo</span><span class="c2">Ubicación</span><span class="c1">Estado</span><span class="c1">Acción</span></div></div>
+        <div style="padding:0 8px">
+          <div class="wrow"><span class="c3"><span style="font-weight:700">El Principito</span><div style="height:4px;background:var(--fill);border:1px solid var(--line);border-radius:1px;margin-top:2px"><div style="width:20%;height:100%;background:var(--ink)"></div></div></span><span class="c2">📖 Literatura</span><span class="c1" style="font-weight:700">2 ⛔</span><span class="c1">10</span><span class="c2">Estante 1-A</span><span class="c1">[ Crítico ]</span><span class="c1">[ ✏️ ]</span></div>
+          <div class="wrow"><span class="c3"><span style="font-weight:700">Cien años de soledad</span><div style="height:4px;background:var(--fill);border:1px solid var(--line);border-radius:1px;margin-top:2px"><div style="width:20%;height:100%;background:var(--ink)"></div></div></span><span class="c2">📖 Literatura</span><span class="c1" style="font-weight:700">1 ⛔</span><span class="c1">5</span><span class="c2">Estante 1-C</span><span class="c1">[ Crítico ]</span><span class="c1">[ ✏️ ]</span></div>
+          <div class="wrow"><span class="c3"><span style="font-weight:700">Don Quijote</span><div style="height:4px;background:var(--fill);border:1px solid var(--line);border-radius:1px;margin-top:2px"><div style="width:100%;height:100%;background:var(--ink)"></div></div></span><span class="c2">📖 Literatura</span><span class="c1">8 ✓</span><span class="c1">6</span><span class="c2">Estante 1-D</span><span class="c1">[ Normal ]</span><span class="c1">[ ✏️ ]</span></div>
+          <div class="wrow"><span class="c3"><span style="font-weight:700">El arte de la guerra</span><div style="height:4px;background:var(--fill);border:1px solid var(--line);border-radius:1px;margin-top:2px"><div style="width:100%;height:100%;background:var(--ink)"></div></div></span><span class="c2">🏛️ Historia</span><span class="c1">15 ✓</span><span class="c1">8</span><span class="c2">Estante 2-A</span><span class="c1">[ Normal ]</span><span class="c1">[ ✏️ ]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 7: CONSULTA -->
+<div class="page" id="p6">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/consulta — RF3 (Admin / Cajero / Almacenero · Solo lectura)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div><div class="bside-sub">Cajero: David León</div></div>
+      <div class="bside-sec">Principal</div>
+      <div class="bside-item">⬜ Dashboard</div>
+      <div class="bside-item">🛒 Punto de Venta</div>
+      <div class="bside-item active">🔍 Consultar Libro</div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Consulta de libros</div><span class="pill-wf">Solo lectura — RF3</span></div>
+      <div class="note-box">ℹ️ RF3 — Cualquier rol autorizado (Admin, Cajero, Almacenero) puede buscar y consultar libros por código, ISBN, título o autor. Vista de solo lectura: sin botones de editar ni dar de baja.</div>
+      <div style="display:flex;gap:5px;margin-bottom:8px">
+        <div class="wfield ph" style="flex:2">🔍 Buscar por título, código, autor o ISBN...</div>
+        <div class="wselect" style="width:110px">Todas las cat. ▾</div>
+      </div>
+      <div class="wbox" style="padding:0;overflow:hidden">
+        <div style="padding:6px 8px;background:var(--sel)"><div class="wth"><span class="c1">Código</span><span class="c3">Título</span><span class="c2">Autor</span><span class="c2">ISBN</span><span class="c2">Categoría</span><span class="c1">P.Venta</span><span class="c1">Stock</span><span class="c2">Ubicación</span></div></div>
+        <div style="padding:0 8px">
+          <div class="wrow"><span class="c1">P-001</span><span class="c3">El Principito</span><span class="c2">Saint-Exupéry</span><span class="c2" style="font-size:8px">978-84-261...</span><span class="c2">📖 Literatura</span><span class="c1">S/20</span><span class="c1" style="font-weight:700">2</span><span class="c2">Est. 1-A</span></div>
+          <div class="wrow"><span class="c1">P-002</span><span class="c3">Sapiens</span><span class="c2">Y.N. Harari</span><span class="c2" style="font-size:8px">978-84-999...</span><span class="c2">🔬 Ciencia</span><span class="c1">S/40</span><span class="c1">3</span><span class="c2">Est. 2-B</span></div>
+          <div class="wrow"><span class="c1">P-007</span><span class="c3">Don Quijote</span><span class="c2">M. de Cervantes</span><span class="c2" style="font-size:8px">978-84-376...</span><span class="c2">📖 Literatura</span><span class="c1">S/45</span><span class="c1">8</span><span class="c2">Est. 1-D</span></div>
+          <div class="wrow"><span class="c1">P-006</span><span class="c3">El arte de la guerra</span><span class="c2">Sun Tzu</span><span class="c2" style="font-size:8px">978-84-778...</span><span class="c2">🏛️ Historia</span><span class="c1">S/18</span><span class="c1">15</span><span class="c2">Est. 2-A</span></div>
+        </div>
+      </div>
+      <div class="note-box">📌 Esta pantalla NO tiene botones de editar, eliminar ni dar de baja. Accesible para: Administrador, Cajero y Almacenero.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 8: VENTAS -->
+<div class="page" id="p7">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/ventas — RF6 · RF15-RF19 (comprobante · devolución · descuento)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item active">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+      <div class="bside-item">🚚 Proveedores</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Historial de ventas</div><div class="topb-r"><div class="wselect" style="width:85px;font-size:9px">Todos caj. ▾</div><div class="wselect" style="width:75px;font-size:9px;margin-left:4px">Todos ▾</div><div class="btn-wf" style="margin-left:4px">→ Ir al POS</div></div></div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Total ventas</div><div class="scard-n">S/392</div></div>
+        <div class="scard"><div class="scard-l">Transacciones</div><div class="scard-n">4</div></div>
+        <div class="scard"><div class="scard-l">Ticket promedio</div><div class="scard-n">S/98</div></div>
+        <div class="scard"><div class="scard-l">Devoluciones</div><div class="scard-n">1</div></div>
+      </div>
+      <div class="wbox" style="padding:0;overflow:hidden">
+        <div style="padding:6px 8px;background:var(--sel)"><div class="wth"><span class="c1">Comp.</span><span class="c1">Tipo</span><span class="c2">Fecha</span><span class="c1">Items</span><span class="c1">IGV</span><span class="c1">Total</span><span class="c1">Cajero</span><span class="c2">Cliente</span><span class="c1">Pago</span><span class="c1">Estado</span><span class="c2">Acciones</span></div></div>
+        <div style="padding:0 8px">
+          <div class="wrow"><span class="c1">B-00234</span><span class="c1">Boleta</span><span class="c2" style="font-size:9px">28/04 14:20</span><span class="c1">2 ítem</span><span class="c1">S/7.20</span><span class="c1" style="font-weight:700">S/47.20</span><span class="c1">David</span><span class="c2">M. Condori</span><span class="c1">💵</span><span class="c1">[ OK ]</span><span class="c2">[ 🧾 ] [ ↩ ]</span></div>
+          <div class="wrow"><span class="c1">F-00089</span><span class="c1">Factura</span><span class="c2" style="font-size:9px">28/04 10:05</span><span class="c1">1 ítem</span><span class="c1">S/12.60</span><span class="c1" style="font-weight:700">S/82.60</span><span class="c1">Victor</span><span class="c2">Lib. S.Marcos</span><span class="c1">💳</span><span class="c1">[ OK ]</span><span class="c2">[ 🧾 ] [ ↩ ]</span></div>
+          <div class="wrow"><span class="c1">B-00231</span><span class="c1">Boleta</span><span class="c2" style="font-size:9px">28/04 09:50</span><span class="c1">1 ítem</span><span class="c1">S/6.84</span><span class="c1">S/44.84</span><span class="c1">Shanell</span><span class="c2">Consumidor</span><span class="c1">📱</span><span class="c1">[ Dev. ]</span><span class="c2">[ 🧾 ]</span></div>
+        </div>
+      </div>
+      <div class="note-box">🧾 RF17 — Botón [ 🧾 ] abre comprobante imprimible con datos del cliente, DNI/RUC, ítems y total. RF19 — Botón [ ↩ ] registra devolución y reintegra stock automáticamente.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 9: CLIENTES -->
+<div class="page" id="p8">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/clientes — Módulo de Clientes (Nuevo)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item active">👥 Clientes</div>
+      <div class="bside-item">🚚 Proveedores</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Registro de clientes</div><div class="btn-wf">+ Nuevo cliente</div></div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Total</div><div class="scard-n">4</div></div>
+        <div class="scard"><div class="scard-l">Personas naturales (DNI)</div><div class="scard-n">3</div></div>
+        <div class="scard"><div class="scard-l">Empresas (RUC)</div><div class="scard-n">1</div></div>
+        <div class="scard"><div class="scard-l">Con compras</div><div class="scard-n">3</div></div>
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:8px">
+        <div class="wfield ph" style="flex:1">🔍 Buscar por nombre, DNI o RUC...</div>
+        <div class="wselect" style="width:100px">Todos ▾</div>
+      </div>
+      <div class="wbox" style="padding:0;overflow:hidden">
+        <div style="padding:6px 8px;background:var(--sel)"><div class="wth"><span class="c3">Nombre / Razón Social</span><span class="c1">Tipo</span><span class="c2">DNI / RUC</span><span class="c2">Correo</span><span class="c1">Compras</span><span class="c2">Total gastado</span><span class="c2">Acciones</span></div></div>
+        <div style="padding:0 8px">
+          <div class="wrow"><span class="c3"><div class="cli-av-w" style="display:inline-flex;margin-right:5px;vertical-align:middle;font-size:8px">MC</div>María Condori Quispe</span><span class="c1">[ Natural ]</span><span class="c2">DNI: 42345678</span><span class="c2" style="font-size:9px">mcondori@gmail</span><span class="c1" style="text-align:center">1</span><span class="c2" style="font-weight:700">S/ 47.20</span><span class="c2">[ Editar ] [ ✕ ]</span></div>
+          <div class="wrow"><span class="c3"><div class="cli-av-w" style="display:inline-flex;margin-right:5px;vertical-align:middle;font-size:8px">LS</div>Librería San Marcos EIRL</span><span class="c1">[ Jurídico ]</span><span class="c2">RUC: 20456789012</span><span class="c2" style="font-size:9px">sanmarcos@lib</span><span class="c1" style="text-align:center">1</span><span class="c2" style="font-weight:700">S/ 82.60</span><span class="c2">[ Editar ] [ ✕ ]</span></div>
+          <div class="wrow"><span class="c3"><div class="cli-av-w" style="display:inline-flex;margin-right:5px;vertical-align:middle;font-size:8px">JM</div>Jorge Mamani Apaza</span><span class="c1">[ Natural ]</span><span class="c2">DNI: 38765432</span><span class="c2" style="font-size:9px">jmamani@out</span><span class="c1" style="text-align:center">1</span><span class="c2" style="font-weight:700">S/ 63.72</span><span class="c2">[ Editar ] [ ✕ ]</span></div>
+        </div>
+      </div>
+      <div class="note-box">👥 Clientes integrados en el POS (selector de cliente) y en las ventas. Las facturas incluyen nombre, DNI o RUC del cliente. Historial de compras por cliente.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 10: PROVEEDORES -->
+<div class="page" id="p9">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/proveedores — RF5 · RF11 · RF12 · RF13 · RF14</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item">🧾 Ventas</div>
+      <div class="bside-item">👥 Clientes</div>
+      <div class="bside-item active">🚚 Proveedores</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Proveedores y órdenes de compra</div></div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Activos</div><div class="scard-n">3</div></div>
+        <div class="scard"><div class="scard-l">Órd. pendientes</div><div class="scard-n">2</div></div>
+        <div class="scard"><div class="scard-l">Órd. recibidas</div><div class="scard-n">2</div></div>
+        <div class="scard"><div class="scard-l">Total comprado</div><div class="scard-n">S/645</div></div>
+      </div>
+      <div class="sg sg2">
+        <div class="wbox"><div class="wbox-t">Proveedores registrados &nbsp;<span class="btn-wf" style="font-size:9px;padding:2px 8px">+ Nuevo</span></div>
+          <div class="wfield ph" style="margin-bottom:6px">🔍 Buscar...</div>
+          <div class="wth"><span class="c3">Razón Social</span><span class="c2">RUC</span><span class="c1">Estado</span><span class="c2">Acciones</span></div>
+          <div class="wrow"><span class="c3">Editorial Planeta Perú</span><span class="c2">20123456789</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ 🕐 Hist. ]</span></div>
+          <div class="wrow"><span class="c3">Libros Peruanos SAC</span><span class="c2">20234567890</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ 🕐 Hist. ]</span></div>
+          <div class="wrow"><span class="c3">Distribuidora Alfa</span><span class="c2">20345678901</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ 🕐 Hist. ]</span></div>
+          <div class="wrow"><span class="c3">Grupo Editorial Norma</span><span class="c2">20456789012</span><span class="c1">[ Inact. ]</span><span class="c2">[ ✏️ ] [ 🕐 Hist. ]</span></div>
+        </div>
+        <div class="wbox"><div class="wbox-t">Órdenes de compra &nbsp;<span class="btn-w" style="font-size:9px;padding:2px 8px">+ Nueva orden</span></div>
+          <div class="wth"><span class="c1">N° Orden</span><span class="c2">Proveedor</span><span class="c2">Libro</span><span class="c1">Cant.</span><span class="c1">Total</span><span class="c1">Estado</span><span class="c2">Acción</span></div>
+          <div class="wrow"><span class="c1">OC-0021</span><span class="c2">Ed. Planeta</span><span class="c2">El Principito</span><span class="c1">20</span><span class="c1">S/200</span><span class="c1">[ Pend. ]</span><span class="c2">[ ✅ Recibir ]</span></div>
+          <div class="wrow"><span class="c1">OC-0020</span><span class="c2">Lib. Peruanos</span><span class="c2">Sapiens</span><span class="c1">15</span><span class="c1">S/330</span><span class="c1">[ Pend. ]</span><span class="c2">[ ✅ Recibir ]</span></div>
+          <div class="wrow"><span class="c1">OC-0019</span><span class="c2">Dist. Alfa</span><span class="c2">Arte de la guerra</span><span class="c1">30</span><span class="c1">S/270</span><span class="c1">[ Recib. ]</span><span class="c2">Completada</span></div>
+        </div>
+      </div>
+      <div class="note-box">🕐 RF14 — Botón [ 🕐 Hist. ] muestra historial completo de órdenes por proveedor con totales. RF13 — Al recibir orden, el stock del libro se actualiza automáticamente.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 11: EDITORIALES -->
+<div class="page" id="p10">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/editoriales — Catálogo de Editoriales</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Comercial</div>
+      <div class="bside-item active">🏪 Editoriales</div>
+      <div class="bside-sec">Análisis</div>
+      <div class="bside-item">📈 Reportes</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Catálogo de editoriales</div><span class="pill-wf">5 editoriales · 30 libros</span></div>
+      <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap">
+        <div class="wfield ph" style="flex:1">🔍 Buscar libro, autor o ISBN...</div>
+        <div class="wselect" style="width:110px">Todas las cat. ▾</div>
+      </div>
+      <div class="tab-bar" style="margin-bottom:0">
+        <div class="wtab active">🦎 Salamandra</div>
+        <div class="wtab">🌎 Planeta</div>
+        <div class="wtab">🔥 Alfaguara</div>
+        <div class="wtab">🏛️ FCE</div>
+        <div class="wtab">💡 Debate</div>
+      </div>
+      <div class="tab-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)">
+          <div style="display:flex;align-items:center;gap:8px"><div style="font-size:22px">🦎</div><div><div style="font-size:12px;font-weight:700">Salamandra · España 🇪🇸</div><div style="font-size:9px;color:var(--ink3)">salamandra.info · 5 libros disponibles · 1 ya en inventario</div></div></div>
+          <div class="btn-w">→ Ver web editorial</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <div class="wbox" style="padding:7px;text-align:center"><div style="font-size:16px">📖</div><div style="font-size:9px;font-weight:700;margin:3px 0;line-height:1.2">Harry Potter y la piedra filosofal</div><div style="font-size:8px;color:var(--ink3)">J.K. Rowling · 1997</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px"><span style="font-size:11px;font-weight:700">S/ 32</span><span class="pill-wf" style="font-size:8px">✓ En inventario</span></div></div>
+          <div class="wbox" style="padding:7px;text-align:center"><div style="font-size:16px">📖</div><div style="font-size:9px;font-weight:700;margin:3px 0;line-height:1.2">Los Juegos del Hambre</div><div style="font-size:8px;color:var(--ink3)">Suzanne Collins · 2008</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px"><span style="font-size:11px;font-weight:700">S/ 30</span><div class="btn-wf" style="font-size:8px;padding:2px 6px">+ Agregar</div></div></div>
+          <div class="wbox" style="padding:7px;text-align:center"><div style="font-size:16px">📖</div><div style="font-size:9px;font-weight:700;margin:3px 0;line-height:1.2">El Señor de los Anillos</div><div style="font-size:8px;color:var(--ink3)">J.R.R. Tolkien · 1954</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px"><span style="font-size:11px;font-weight:700">S/ 42</span><div class="btn-wf" style="font-size:8px;padding:2px 6px">+ Agregar</div></div></div>
+        </div>
+      </div>
+      <div class="note-box">📚 Botón [ + Agregar ] agrega el libro al inventario con un clic, con ISBN, precio y editorial precargados. Detecta si el libro ya está registrado.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 12: REPORTES -->
+<div class="page" id="p11">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/reportes — RF7 · RF20 · RF21 · RF22 · RF23 · RF24</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Análisis</div>
+      <div class="bside-item active">📈 Reportes</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Reportes y análisis</div><div class="topb-r"><div class="btn-w">🖨️ Imprimir / PDF</div><div class="btn-w" style="margin-left:4px">📊 Exportar Excel</div></div></div>
+      <div class="tab-bar">
+        <div class="wtab active">Ventas</div>
+        <div class="wtab">Stock bajo</div>
+        <div class="wtab">Ranking</div>
+        <div class="wtab">Movimientos</div>
+        <div class="wtab">Valorización ★</div>
+        <div class="wtab">Clientes</div>
+      </div>
+      <div class="tab-content">
+        <div class="sg sg3" style="margin-bottom:8px">
+          <div class="scard"><div class="scard-l">Total acumulado</div><div class="scard-n">S/392</div></div>
+          <div class="scard"><div class="scard-l">Transacciones</div><div class="scard-n">4</div></div>
+          <div class="scard"><div class="scard-l">Devoluciones</div><div class="scard-n">1</div></div>
+        </div>
+        <div class="wbox"><div class="wbox-t">Ventas por día — últimos 28 días</div>
+          <div class="barph" style="height:70px">
+            <div style="height:30%"></div><div style="height:48%"></div><div style="height:62%"></div><div style="height:34%"></div><div style="height:56%"></div><div style="height:81%"></div><div style="height:67%"></div><div style="height:91%"></div><div style="height:52%"></div><div style="height:40%"></div><div style="height:73%"></div><div style="height:87%;background:var(--ink)"></div>
+          </div>
+          <div style="font-size:9px;color:var(--ink3);margin-top:3px;display:flex;justify-content:space-between"><span>1</span><span>7</span><span>14</span><span>21</span><span>28</span></div>
+        </div>
+      </div>
+      <div class="note-box">★ Tab "Valorización" — RF23: muestra valor del inventario por categoría (precio compra, precio venta, margen estimado). Tab "Clientes": ranking de clientes con más compras.</div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 13: USUARIOS -->
+<div class="page" id="p12">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/usuarios — RF8 · RF25 · RF26 · RF27</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Sistema</div>
+      <div class="bside-item active">👤 Usuarios</div>
+      <div class="bside-item">🙋 Mi Perfil</div>
+      <div class="bside-item">🔔 Alertas</div>
+      <div class="bside-item">⚙️ Configuración</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Gestión de usuarios y roles</div><div class="btn-wf">+ Nuevo usuario</div></div>
+      <div class="sg sg4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-l">Total</div><div class="scard-n">5</div></div>
+        <div class="scard"><div class="scard-l">Activos</div><div class="scard-n">5</div></div>
+        <div class="scard"><div class="scard-l">Administradores</div><div class="scard-n">1</div></div>
+        <div class="scard"><div class="scard-l">Cajeros</div><div class="scard-n">3</div></div>
+      </div>
+      <div class="sg sg2">
+        <div class="wbox"><div class="wbox-t">Usuarios y roles (RF25 · RF26)</div>
+          <div class="wfield ph" style="margin-bottom:6px">🔍 Buscar usuario...</div>
+          <div class="wth"><span class="c3">Nombre</span><span class="c2">Usuario</span><span class="c1">Rol</span><span class="c1">Estado</span><span class="c2">Acciones</span></div>
+          <div class="wrow"><span class="c3">Administrador</span><span class="c2">admin</span><span class="c1">[ Admin ]</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] Protegido</span></div>
+          <div class="wrow"><span class="c3">David León C.</span><span class="c2">d.leon</span><span class="c1">[ Cajero ]</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ ✕ ]</span></div>
+          <div class="wrow"><span class="c3">Kemelly Shanell I.</span><span class="c2">k.ilaquita</span><span class="c1">[ Cajero ]</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ ✕ ]</span></div>
+          <div class="wrow"><span class="c3">Rodrigo Rosas T.</span><span class="c2">r.rosas</span><span class="c1">[ Cajero ]</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ ✕ ]</span></div>
+          <div class="wrow"><span class="c3">Víctor Aquize J.</span><span class="c2">v.aquize</span><span class="c1">[ Alm. ]</span><span class="c1">[ Activo ]</span><span class="c2">[ ✏️ ] [ ✕ ]</span></div>
+        </div>
+        <div class="wbox"><div class="wbox-t">Auditoría — trazabilidad RF27</div>
+          <div class="wth"><span class="c2">Usuario</span><span class="c3">Acción detallada</span><span class="c1">Hora</span></div>
+          <div class="wrow"><span class="c2">d.leon</span><span class="c3" style="font-size:9px">Registró venta B-00234 — S/ 47.20</span><span class="c1" style="font-size:9px">14:20</span></div>
+          <div class="wrow"><span class="c2">admin</span><span class="c3" style="font-size:9px">Editó libro P-001 — precio S/18→S/20</span><span class="c1" style="font-size:9px">12:00</span></div>
+          <div class="wrow"><span class="c2">v.aquize</span><span class="c3" style="font-size:9px">Recibió orden OC-0019 (+30 uds)</span><span class="c1" style="font-size:9px">09:00</span></div>
+          <div class="wrow"><span class="c2">admin</span><span class="c3" style="font-size:9px">Ajuste stock P-003: 4→1 (Conteo)</span><span class="c1" style="font-size:9px">08:30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 14: PERFIL -->
+<div class="page" id="p13">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/perfil — Mi Perfil (todos los roles)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Sistema</div>
+      <div class="bside-item">👤 Usuarios</div>
+      <div class="bside-item active">🙋 Mi Perfil</div>
+      <div class="bside-item">🔔 Alertas</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Mi Perfil</div></div>
+      <div class="sg sg2">
+        <div>
+          <div class="wbox" style="text-align:center;padding:16px;margin-bottom:8px">
+            <div style="width:50px;height:50px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin:0 auto 10px">AD</div>
+            <div style="font-size:13px;font-weight:700">Administrador</div>
+            <div style="font-size:10px;color:var(--ink3)">@admin · Administrador</div>
+            <div class="separator"></div>
+            <div class="wth" style="text-align:left;margin-bottom:4px"><span>Rol:</span></div>
+            <div class="wrow"><span class="pill-wf">Administrador</span></div>
+            <div class="wrow"><span style="color:var(--ink3);font-size:10px">Estado:</span><span class="pill-w" style="margin-left:4px">Activo</span></div>
+            <div class="wrow"><span style="color:var(--ink3);font-size:10px">Acceso:</span><span style="font-size:10px;margin-left:4px">Hoy 08:00</span></div>
+            <div class="separator"></div>
+            <div class="btn-w" style="width:100%;text-align:center;margin-top:6px">🔑 Cambiar contraseña</div>
+          </div>
+          <div class="wbox"><div class="wbox-t">Acceso rápido</div>
+            <div class="btn-w" style="width:100%;margin-bottom:4px;text-align:left">→ Punto de Venta (POS)</div>
+            <div class="btn-w" style="width:100%;margin-bottom:4px;text-align:left">→ Catálogo de Libros</div>
+            <div class="btn-w" style="width:100%;margin-bottom:4px;text-align:left">→ Control de Stock</div>
+          </div>
+        </div>
+        <div class="wbox"><div class="wbox-t">Mis acciones recientes</div>
+          <div class="wth"><span class="c3">Acción</span><span class="c1">Hora</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Registró venta B-00234 — S/ 47.20</span><span class="c1" style="font-size:9px">Hoy 14:20</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Editó libro P-001 — precio S/18→S/20</span><span class="c1" style="font-size:9px">Hoy 12:00</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Ajuste stock P-003: 4→1 (Conteo físico)</span><span class="c1" style="font-size:9px">Hoy 10:30</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Registró proveedor: Dist. Alfa</span><span class="c1" style="font-size:9px">Ayer 16:00</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Creó categoría: Tecnología</span><span class="c1" style="font-size:9px">Ayer 11:30</span></div>
+          <div class="wrow"><span class="c3" style="font-size:9px">Generó orden OC-0021 — S/ 200.00</span><span class="c1" style="font-size:9px">Ayer 09:00</span></div>
+          <div class="note-box" style="margin-top:8px">🔑 Cambio de contraseña: ingresa la contraseña actual + nueva + confirmación. Cifrado con bcrypt (RF26).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 15: ALERTAS -->
+<div class="page" id="p14">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/alertas — Alertas dinámicas del sistema</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Sistema</div>
+      <div class="bside-item">👤 Usuarios</div>
+      <div class="bside-item">🙋 Mi Perfil</div>
+      <div class="bside-item active">🔔 Alertas <span class="badge-s">5</span></div>
+      <div class="bside-item">⚙️ Config.</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Alertas del sistema</div><div class="btn-w">✓✓ Marcar todas leídas</div></div>
+      <div class="note-box">🔄 Las alertas se regeneran automáticamente al cambiar el stock. Críticas (rojo): stock = 0 o ≤ 30% del mínimo. Bajas (borde oscuro): stock menor al mínimo configurado.</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="border:1.5px solid var(--line);border-left:5px solid var(--ink);border-radius:0 3px 3px 0;padding:8px 10px;background:var(--fill);display:flex;align-items:flex-start;gap:8px"><div style="font-size:14px;flex-shrink:0">⛔</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Stock crítico — El Principito</div><div style="font-size:9px;color:var(--ink2)">Stock: 2 uds (mínimo: 10). Reposición urgente.</div></div><div style="font-size:9px;color:var(--ink3);flex-shrink:0">Ahora</div><div class="btn-w" style="font-size:9px;padding:1px 6px;flex-shrink:0">✕</div></div>
+        <div style="border:1.5px solid var(--line);border-left:5px solid var(--ink);border-radius:0 3px 3px 0;padding:8px 10px;background:var(--fill);display:flex;align-items:flex-start;gap:8px"><div style="font-size:14px;flex-shrink:0">🚫</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Sin stock — Pedagogía del oprimido</div><div style="font-size:9px;color:var(--ink2)">El libro está agotado (stock: 0). Genere una orden de compra.</div></div><div style="font-size:9px;color:var(--ink3);flex-shrink:0">Ahora</div><div class="btn-w" style="font-size:9px;padding:1px 6px;flex-shrink:0">✕</div></div>
+        <div style="border:1.5px dashed var(--line);border-left:5px solid var(--line);border-radius:0 3px 3px 0;padding:8px 10px;display:flex;align-items:flex-start;gap:8px"><div style="font-size:14px;flex-shrink:0">⚠️</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Stock bajo — Sapiens</div><div style="font-size:9px;color:var(--ink2)">Stock: 3 uds (mínimo: 8). Genere orden de compra.</div></div><div style="font-size:9px;color:var(--ink3);flex-shrink:0">Hoy</div><div class="btn-w" style="font-size:9px;padding:1px 6px;flex-shrink:0">✕</div></div>
+        <div style="border:1.5px dashed var(--line);padding:8px 10px;display:flex;align-items:flex-start;gap:8px"><div style="font-size:14px;flex-shrink:0">📋</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Orden OC-0021 pendiente</div><div style="font-size:9px;color:var(--ink2)">Editorial Planeta Perú — S/ 200.00. Entrega estimada: 10/05/2026.</div></div><div style="font-size:9px;color:var(--ink3);flex-shrink:0">Pendiente</div><div class="btn-w" style="font-size:9px;padding:1px 6px;flex-shrink:0">✕</div></div>
+        <div style="border:1.5px dashed var(--line);padding:8px 10px;display:flex;align-items:flex-start;gap:8px"><div style="font-size:14px;flex-shrink:0">💾</div><div style="flex:1"><div style="font-size:11px;font-weight:700">Backup automático completado</div><div style="font-size:9px;color:var(--ink2)">Copia de seguridad realizada hoy a las 03:00 AM. (RF31)</div></div><div style="font-size:9px;color:var(--ink3);flex-shrink:0">03:00 AM</div><div class="btn-w" style="font-size:9px;padding:1px 6px;flex-shrink:0">✕</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+<!-- PAGE 16: CONFIG -->
+<div class="page" id="p15">
+<div class="browser">
+  <div class="bchrome"><div class="bnav"><span>⇦</span><span>⇨</span><span>✕</span><span>⌂</span></div><div class="burl">http://scinlib.libreria.pe/configuracion — Configuración (RF28 · RF29 · RF30 · RF31-RF35)</div><div class="bsearch">Q</div></div>
+  <div class="blayout">
+    <div class="bside">
+      <div class="bside-head"><div class="bside-brand">📚 SCINLIB</div></div>
+      <div class="bside-sec">Sistema</div>
+      <div class="bside-item">👤 Usuarios</div>
+      <div class="bside-item">🙋 Mi Perfil</div>
+      <div class="bside-item">🔔 Alertas</div>
+      <div class="bside-item active">⚙️ Configuración</div>
+    </div>
+    <div class="bcontent">
+      <div class="topb"><div class="topb-t">Configuración del sistema</div></div>
+      <div class="sg sg2" style="margin-bottom:8px">
+        <div class="wbox"><div class="wbox-t">🏢 Datos de la librería</div>
+          <div class="frow"><div class="fgroup"><div class="flabel">Nombre de la librería</div><div class="wfield">Librería Central</div></div><div class="fgroup"><div class="flabel">RUC</div><div class="wfield">20512345678</div></div></div>
+          <div class="frow"><div class="fgroup"><div class="flabel">Teléfono</div><div class="wfield">(01) 445-6789</div></div><div class="fgroup"><div class="flabel">Correo electrónico</div><div class="wfield">info@libreria.pe</div></div></div>
+          <div class="fgroup"><div class="flabel">Dirección</div><div class="wfield">Av. Larco 1234, Miraflores, Lima</div></div>
+          <div class="btn-wf">💾 Guardar cambios</div>
+        </div>
+        <div class="wbox"><div class="wbox-t">⚙️ Parámetros del sistema</div>
+          <div class="frow"><div class="fgroup"><div class="flabel">Moneda</div><div class="wselect">PEN — Soles ▾</div></div><div class="fgroup"><div class="flabel">IGV (%)</div><div class="wfield">18</div></div></div>
+          <div class="frow"><div class="fgroup"><div class="flabel">Stock mínimo por defecto</div><div class="wfield">5</div></div><div class="fgroup"><div class="flabel">Backup automático</div><div class="wselect">Diaria 03:00 AM ▾</div></div></div>
+          <div class="fgroup"><div class="flabel">Zona horaria</div><div class="wselect">America/Lima (UTC-5) ▾</div></div>
+          <div class="btn-wf">💾 Guardar parámetros</div>
+        </div>
+      </div>
+      <div class="wbox"><div class="wbox-t">ℹ️ Información del sistema</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10px">
+          <div><div class="flabel">Sistema</div><div>SCINLIB v2.0</div></div>
+          <div><div class="flabel">Estándar IEEE</div><div>IEEE Std 830-1998</div></div>
+          <div><div class="flabel">Framework</div><div>Jakarta EE 10 + JxMVC</div></div>
+          <div><div class="flabel">Base de datos</div><div>PostgreSQL</div></div>
+          <div><div class="flabel">Seguridad (RF30)</div><div>bcrypt + HTTPS + JWT</div></div>
+          <div><div class="flabel">Disponibilidad (RF28)</div><div>24/7 · Backup automático</div></div>
+          <div style="grid-column:1/-1"><div class="flabel">Autores</div><div>David León Callohuanca · Rodrigo Rosas Tuni · Víctor Aquize Jimenez · Kemelly Shanell Ilaquita Pariapaza · 2026</div></div>
+          <div style="grid-column:1/-1"><div class="flabel">Universidad</div><div>Universidad Nacional del Altiplano (UNA Puno) — FINESI</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-w"><span>Dirección</span><span>Email</span><span>📞 Teléfono</span><span>Facebook</span></div>
+</div>
+</div>
+
+</div>
+<script>
+function pg(i,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+i).classList.add('active');
+  document.querySelectorAll('.pn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
